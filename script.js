@@ -1,44 +1,19 @@
-const display = document.getElementById("display");
+const menuBtn = document.getElementById("menuBtn");
+const menu = document.getElementById("menu");
 
-function appendValue(value) {
-    if (display.value === "Error") {
-        display.value = "0";
-    }
+menuBtn.addEventListener("click", function () {
+    menu.classList.toggle("active");
 
-    if (display.value === "0" && value !== ".") {
-        display.value = value;
-    } else {
-        display.value += value;
-    }
-}
+    menuBtn.textContent = menu.classList.contains("active")
+        ? "✕"
+        : "☰";
+});
 
-function clearDisplay() {
-    display.value = "0";
-}
+document.querySelectorAll(".menu a").forEach(function (link) {
+    link.addEventListener("click", function () {
+        menu.classList.remove("active");
+        menuBtn.textContent = "☰";
+    });
+});
 
-function deleteLast() {
-    display.value = display.value.slice(0, -1) || "0";
-}
-
-function calculate() {
-    try {
-        const expression = display.value;
-
-        if (!/^[0-9+\-*/%. ]+$/.test(expression)) {
-            throw new Error("Invalid");
-        }
-
-        const result = Function(
-            '"use strict"; return (' + expression + ')'
-        )();
-
-        if (!Number.isFinite(result)) {
-            throw new Error("Invalid");
-        }
-
-        display.value = Number(result.toPrecision(12)).toString();
-
-    } catch (error) {
-        display.value = "Error";
-    }
-}
+console.log("Aanya's Portfolio Website Loaded Successfully!");
